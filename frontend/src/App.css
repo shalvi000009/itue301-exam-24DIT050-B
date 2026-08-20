@@ -1,0 +1,414 @@
+/* App.css — Structural Layout & Section Rhythm Styles */
+
+/* Hero Layout (Directly on --bg-primary background, no card wrapper) */
+.hero-wrapper {
+  padding: 2.5rem 0 3.5rem 0;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: visible;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 850px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.hero-subtitle {
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  line-height: 1.65;
+}
+
+/* Layered Illustration Composition (Bleeding past container) */
+.hero-illustration-composition {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layered-shape-1 {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  background: var(--primary-light);
+  top: 10px;
+  right: -10px;
+  opacity: 0.85;
+}
+
+.layered-shape-2 {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 40% 60% 45% 55% / 60% 40% 50% 50%;
+  background: var(--accent-light);
+  bottom: 0px;
+  left: 20px;
+  opacity: 0.9;
+}
+
+.layered-content-box {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+/* Inline Stat Strip (No cards, separated by vertical dividers) */
+.inline-stat-strip {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.stat-inline-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background-color: var(--border-color);
+}
+
+@media (max-width: 600px) {
+  .stat-divider {
+    display: none;
+  }
+}
+
+/* Full-Width Background Section Bands */
+.section-band {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 4rem 1.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.section-band.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.section-band.bg-surface-alt {
+  background-color: var(--bg-surface-alt);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section-title-center {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.section-title-center h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.section-title-center p {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* Horizontally Scrollable Row for Specialisations */
+.specialisations-scroll-row {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.specialisations-scroll-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.specialisations-scroll-row::-webkit-scrollbar-track {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+.specialisations-scroll-row::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+.specialisation-scroll-item {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  border: 1px solid var(--border-color);
+}
+
+.specialisation-scroll-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.spec-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.spec-icon-wrapper.sage {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.spec-icon-wrapper.apricot {
+  background-color: var(--accent-light);
+  color: var(--accent);
+}
+
+.spec-icon-wrapper.rose {
+  background-color: var(--rose-light);
+  color: var(--rose-text);
+}
+
+/* Why Choose Us Feature Blocks (No cards, minimal icon + text) */
+.features-minimal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.feature-minimal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.feature-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3-Step Process Layout with Care Path Line (Steps sit directly on section) */
+.steps-wrapper {
+  position: relative;
+}
+
+.care-path-svg {
+  position: absolute;
+  top: 25px;
+  left: 10%;
+  width: 80%;
+  height: 50px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .care-path-svg {
+    display: none;
+  }
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.step-minimal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 4px 12px rgba(63, 109, 94, 0.25);
+}
+
+/* Testimonial Quote Blocks */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial-quote-block {
+  padding: 1.75rem;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* CTA Banner Band */
+.cta-banner-band {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  border-radius: var(--radius-lg);
+  padding: 3.5rem 2rem;
+  color: #FFFFFF;
+  text-align: center;
+  margin: 3rem 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-banner-band h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.cta-banner-band p {
+  font-size: 1.08rem;
+  opacity: 0.92;
+  max-width: 620px;
+  margin: 0 auto 2rem auto;
+}
+
+/* Doctor Card Styles */
+.doctor-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.doctor-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.doctor-spec {
+  font-size: 0.95rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.doctor-email {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.doctor-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.doctor-badge.available {
+  background-color: var(--available-bg);
+  color: var(--available-text);
+}
+
+.doctor-badge.unavailable {
+  background-color: var(--unavailable-bg);
+  color: var(--unavailable-text);
+}
